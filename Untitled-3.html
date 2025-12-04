@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>春 - 大连的春天</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<style>
+	a{
+		text-decoration:none;
+	}
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Noto Serif SC', 'Microsoft YaHei', serif;
+    background: linear-gradient(135deg, #e6f7e9 0%, #f0f9ff 50%, #fffaf0 100%);
+    color: #333;
+    line-height: 1.8;
+    min-height: 100vh;
+    position: relative;
+}
+
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(circle at 20% 80%, rgba(255, 182, 193, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(144, 238, 144, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 40% 40%, rgba(173, 216, 230, 0.08) 0%, transparent 50%);
+    z-index: -1;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 30px;
+}
+
+/* 顶部装饰 */
+.season-decoration {
+    text-align: center;
+    margin-bottom: 50px;
+    position: relative;
+}
+
+.spring-bloom {
+    position: absolute;
+    font-size: 24px;
+    color: #ff6b9d;
+    opacity: 0.6;
+    animation: float 6s ease-in-out infinite;
+}
+
+.spring-bloom:nth-child(1) { top: 10%; left: 5%; animation-delay: 0s; }
+.spring-bloom:nth-child(2) { top: 20%; right: 10%; animation-delay: 1s; }
+.spring-bloom:nth-child(3) { bottom: 30%; left: 15%; animation-delay: 2s; }
+.spring-bloom:nth-child(4) { bottom: 10%; right: 20%; animation-delay: 3s; }
+
+@keyframes float {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-20px) rotate(10deg); }
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 60px;
+    padding: 40px 0;
+    position: relative;
+    background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.9) 50%, rgba(255,255,255,0) 100%);
+    border-radius: 20px;
+    backdrop-filter: blur(5px);
+}
+
+.header h1 {
+    font-size: 3.5rem;
+    color: #2e7d32;
+    margin-bottom: 20px;
+    position: relative;
+    display: inline-block;
+    font-weight: 600;
+    letter-spacing: 3px;
+}
+
+.header h1::before {
+    content: '🌸';
+    position: absolute;
+    left: -50px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 2rem;
+}
+
+.header h1::after {
+    content: '🌸';
+    position: absolute;
+    right: -50px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 2rem;
+}
+
+.subtitle {
+    font-size: 1.4rem;
+    color: #4a7c59;
+    font-style: italic;
+    margin-top: 10px;
+    position: relative;
+    display: inline-block;
+}
+
+.subtitle::before, .subtitle::after {
+    content: '～';
+    margin: 0 15px;
+    color: #ff8ba0;
+}
+
+/* 内容区域 */
+.content-wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 50px;
+    margin-bottom: 60px;
+    align-items: flex-start;
+}
+
+.image-section {
+    flex: 1;
+    min-width: 300px;
+    position: relative;
+}
+
+.spring-image {
+    width: 100%;
+    height: auto;
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(46, 125, 50, 0.2);
+    transition: all 0.5s ease;
+    position: relative;
+    z-index: 1;
+}
+
+.spring-image:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 30px 60px rgba(46, 125, 50, 0.3);
+}
+
+.image-overlay {
+    position: absolute;
+    bottom: -20px;
+    right: -20px;
+    width: 150px;
+    height: 150px;
+    background: linear-gradient(135deg, #c8e6c9, #4caf50);
+    border-radius: 50%;
+    z-index: 0;
+    opacity: 0.6;
+}
+
+.image-caption {
+    position: absolute;
+    bottom: 30px;
+    left: 30px;
+    background: rgba(255, 255, 255, 0.95);
+    padding: 15px 25px;
+    border-radius: 15px;
+    font-size: 1.1rem;
+    color: #2e7d32;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    transform: translateY(20px);
+    opacity: 0;
+    transition: all 0.5s ease;
+}
+
+.image-section:hover .image-caption {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+/* 文本区域 */
+.text-section {
+    flex: 1.2;
+    min-width: 300px;
+    background: rgba(255, 255, 255, 0.9);
+    padding: 40px;
+    border-radius: 25px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+    position: relative;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.text-section::before {
+    content: '';
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    border: 2px dashed rgba(76, 175, 80, 0.3);
+    border-radius: 20px;
+    pointer-events: none;
+}
+
+.text-content {
+    font-size: 1.15rem;
+    line-height: 2;
+    color: #4a5568;
+    position: relative;
+    z-index: 1;
+}
+
+.text-content::first-letter {
+    font-size: 3.5rem;
+    color: #2e7d32;
+    float: left;
+    line-height: 1;
+    margin: 5px 15px 5px 0;
+    font-weight: bold;
+}
+
+.text-content p {
+    margin-bottom: 25px;
+    text-indent: 2em;
+}
+
+.highlight {
+    background: linear-gradient(120deg, #c8e6c9 0%, #c8e6c9 100%);
+    background-repeat: no-repeat;
+    background-size: 100% 40%;
+    background-position: 0 88%;
+    padding: 2px 0;
+}
+
+/* 返回按钮 */
+.back-button {
+    text-align: center;
+    margin-top: 50px;
+    padding: 40px 0;
+}
+
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 15px;
+    font-size: 1.4rem;
+    color: #2e7d32;
+    text-decoration: none;
+    padding: 18px 45px;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 50px;
+    transition: all 0.3s ease;
+    box-shadow: 0 10px 30px rgba(46, 125, 50, 0.2);
+    border: 2px solid transparent;
+    position: relative;
+    overflow: hidden;
+    font-weight: 500;
+}
+
+.back-link::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(76, 175, 80, 0.1), transparent);
+    transition: left 0.6s ease;
+}
+
+.back-link:hover {
+    transform: translateY(-5px);
+    color: #fff;
+    background: linear-gradient(135deg, #4caf50, #2e7d32);
+    box-shadow: 0 15px 40px rgba(46, 125, 50, 0.4);
+    border-color: #4caf50;
+}
+
+.back-link:hover::before {
+    left: 100%;
+}
+
+.back-link:hover .back-icon {
+    transform: translateX(-5px);
+}
+
+.back-link:hover .back-icon svg {
+    fill: white;
+}
+
+.back-icon {
+    transition: transform 0.3s ease;
+}
+
+.back-icon svg {
+    width: 24px;
+    height: 24px;
+    fill: #4caf50;
+    transition: fill 0.3s ease;
+}
+
+/* 页脚 */
+.footer {
+    text-align: center;
+    margin-top: 80px;
+    padding: 30px 0;
+    color: #718096;
+    font-size: 0.95rem;
+    border-top: 1px solid rgba(113, 128, 150, 0.1);
+    position: relative;
+}
+
+.footer::before {
+    content: '❀';
+    position: absolute;
+    top: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 2rem;
+    color: #ff6b9d;
+    background: linear-gradient(135deg, #e6f7e9, #fffaf0);
+    width: 30px;
+    height: 30px;
+    line-height: 30px;
+    border-radius: 50%;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .container {
+        padding: 20px;
+    }
+    
+    .header h1 {
+        font-size: 2.5rem;
+    }
+    
+    .header h1::before,
+    .header h1::after {
+        display: none;
+    }
+    
+    .content-wrapper {
+        flex-direction: column;
+        gap: 30px;
+    }
+    
+    .text-section {
+        padding: 25px;
+    }
+    
+    .text-content {
+        font-size: 1.05rem;
+    }
+    
+    .back-link {
+        font-size: 1.2rem;
+        padding: 15px 35px;
+    }
+}
+
+@media (max-width: 480px) {
+    .header h1 {
+        font-size: 2rem;
+    }
+    
+    .subtitle {
+        font-size: 1.1rem;
+    }
+    
+    .text-section {
+        padding: 20px;
+    }
+    
+    .text-content::first-letter {
+        font-size: 2.8rem;
+    }
+}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <!-- 顶部装饰元素 -->
+        <div class="season-decoration">
+            <div class="spring-bloom">🌸</div>
+            <div class="spring-bloom">🌺</div>
+            <div class="spring-bloom">🌼</div>
+            <div class="spring-bloom">💮</div>
+        </div>
+        
+        <div class="header">
+            <h1>春 · 大连</h1>
+            <div class="subtitle">杜鹃花开，雾倾山间</div>
+        </div>
+    
+                <img src="../spring.jpg" alt="大连春天杜鹃花" class="spring-image">
+     
+            
+            <!-- 文本区域 -->
+            <div class="text-section">
+                <div class="text-content">
+                    <p>大连的四季分明，春天是百花盛开的季节。对于我本人来说，最难忘的经历莫过于小学时登上大黑山去看杜鹃花。只有每年的四月上旬到中旬的一两周杜鹃花才会盛开，等到五一假期，花已经凋谢很久，所以我也只有在小学时抽出了时间去欣赏一次。在山脚下抬眼可见山顶粉色一抹，看不太清，但颜色是分明与山中树木的绿色和土地的黄色有所不同。杜鹃生长的峭壁要比游人游玩的景点更高一些，最后一段路几乎就是未经修葺的土路。要一路抓着岩石或者路旁的小树才能登上。最后登上山顶，恰逢雾气从山间流泻，露水沾在杜鹃花瓣上，鲜艳欲滴。从此，带着露珠的杜鹃和流泻的雾气成了我心中大连独特的春。</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 返回按钮 -->
+        <div class="back-button">
+            <a href="index.html" class="back-link">
+                <span class="back-icon">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/>
+                    </svg>
+                </span>
+                <span><a href="Untitled-2.html">返回四季主页</a></span>
+            </a>
+        </div>
+        
+        <!-- 页脚 -->
+        <div class="footer">
+            <p>我的大连四季印象</p>
+        </div>
+    </div>
+
+    <script>
+        // 添加页面进入动画
+        document.addEventListener('DOMContentLoaded', function() {
+            const elements = document.querySelectorAll('.header, .image-section, .text-section, .back-button');
+            
+            elements.forEach((element, index) => {
+                element.style.opacity = '0';
+                element.style.transform = 'translateY(30px)';
+                
+                setTimeout(() => {
+                    element.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+                    element.style.opacity = '1';
+                    element.style.transform = 'translateY(0)';
+                }, index * 200);
+            });
+            
+            // 图片悬停效果增强
+            const springImage = document.querySelector('.spring-image');
+            springImage.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-15px) scale(1.03)';
+                this.style.boxShadow = '0 40px 80px rgba(46, 125, 50, 0.4)';
+            });
+            
+            springImage.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(-10px) scale(1.02)';
+                this.style.boxShadow = '0 30px 60px rgba(46, 125, 50, 0.3)';
+            });
+        });
+    </script>
+</body>
+</html>

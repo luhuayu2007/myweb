@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>四季</title>
+<style>
+	a{
+		text-decoration:none;
+	}
+:root {
+    --primary-color: #3498db;
+    --spring-color: #2ecc71;
+    --summer-color: #e74c3c;
+    --autumn-color: #e67e22;
+    --winter-color: #3498db;
+    --text-color: #333;
+    --bg-color: #f8f9fa;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.6;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 30px;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 50px;
+    padding: 30px 0;
+}
+
+.header h1 {
+    font-size: 3.5rem;
+    color: #2c3e50;
+    margin-bottom: 10px;
+    position: relative;
+    display: inline-block;
+}
+
+.header h1::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 3px;
+    background: linear-gradient(90deg, var(--spring-color), var(--summer-color), var(--autumn-color), var(--winter-color));
+    border-radius: 2px;
+}
+
+.header p {
+    font-size: 1.2rem;
+    color: #7f8c8d;
+    margin-top: 20px;
+}
+
+/* 季节展示区域 */
+.seasons-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    margin-bottom: 50px;
+}
+
+.season-card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
+    cursor: pointer;
+    position: relative;
+}
+
+.season-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+}
+
+.season-icon {
+    height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 5rem;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+.spring .season-icon { background: var(--spring-color); color: white; }
+.summer .season-icon { background: var(--summer-color); color: white; }
+.autumn .season-icon { background: var(--autumn-color); color: white; }
+.winter .season-icon { background: var(--winter-color); color: white; }
+
+.season-card:hover .season-icon {
+    font-size: 5.5rem;
+}
+
+.season-content {
+    padding: 25px;
+}
+
+.season-content h3 {
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+    color: #2c3e50;
+}
+
+.season-content p {
+    color: #666;
+    font-size: 1rem;
+    margin-bottom: 15px;
+}
+
+.season-features {
+    list-style: none;
+    margin-top: 15px;
+}
+
+.season-features li {
+    padding: 5px 0;
+    color: #555;
+    position: relative;
+    padding-left: 20px;
+}
+
+.season-features li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: var(--primary-color);
+    font-weight: bold;
+}
+
+/* 主图区域 */
+.main-image {
+    width: 100%;
+    margin: 40px 0;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+    position: relative;
+}
+
+.main-image img {
+    width: 100%;
+    height: auto;
+    display: block;
+    transition: transform 0.5s ease;
+}
+
+.main-image:hover img {
+    transform: scale(1.03);
+}
+
+.image-caption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(transparent, rgba(0,0,0,0.7));
+    color: white;
+    padding: 30px;
+    transform: translateY(100%);
+    transition: transform 0.3s ease;
+}
+
+.main-image:hover .image-caption {
+    transform: translateY(0);
+}
+
+.image-caption h3 {
+    font-size: 2rem;
+    margin-bottom: 10px;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .header h1 {
+        font-size: 2.5rem;
+    }
+    
+    .seasons-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+    }
+    
+    .season-icon {
+        height: 150px;
+        font-size: 4rem;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .container {
+        padding: 15px;
+    }
+    
+    .seasons-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .header h1 {
+        font-size: 2rem;
+    }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+    <div class="header">
+        <h1>我的大连四季印象</h1>
+        <p>后来才明白 家乡的路灯 比远方的星辰更美</p>
+		<p>CS2511 芦桦钰</p>
+    </div>
+    
+    <div class="seasons-grid">
+        <div class="season-card spring" onclick="showSeason('spring')">
+            <div class="season-icon"><a href="Untitled-3.html">春</a></div>
+            
+            <div class="season-content">
+              <h3>春天</h3>
+                <p>满园繁花之外，还有山间的雾气</p>
+                <ul class="season-features">
+                    <li>大黑山</li>
+					<li>杜鹃花</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="season-card summer" onclick="showSeason('summer')">
+             <div class="season-icon"><a href="Untitled-4.html">夏</a></div>
+            
+            <div class="season-content">
+                <h3>夏天</h3>
+                <p>夏日阳光正好，正是下海的时节</p>
+                <ul class="season-features">
+                    <li>海滩</li>
+                    <li>潮汐</li>
+                    <li>夕阳</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="season-card autumn" onclick="showSeason('autumn')">
+			<div class="season-icon"><a href="Untitled-5.html">秋</a></div>
+            <div class="season-content">
+                <h3>秋天</h3>
+                <p>花朵竞相凋零的时候，天光会带来世间的绚烂</p>
+                <ul class="season-features">
+                    <li>晨光</li>
+					<li>晚霞</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="season-card winter" onclick="showSeason('winter')">
+             <div class="season-icon"><a href="Untitled-6.html">冬</a></div>
+            
+            <div class="season-content">
+                <h3>冬天</h3>
+                <p>雪静静飘落，带来温暖与宁静</p>
+                <ul class="season-features">
+                    <li>雪</li>
+                    <li>打雪仗</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    
+
+</body>
+</html>
